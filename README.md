@@ -98,12 +98,14 @@ the scripts by path.
 ```bash
 git clone https://github.com/luisgonzaleznf/STAR
 cd STAR
-pip install -r requirements.txt "torch==2.5.1" "pyannote.audio==3.3.2" openai scikit-learn
+pip install -r requirements.txt "torch==2.5.1" "torchaudio==2.5.1" "pyannote.audio==3.3.2" "transformers==4.46.2" openai scikit-learn
 ```
 
 - `openai` and `scikit-learn` are imported by the scripts but missing from `requirements.txt`.
 - pyannote.audio 4 renamed the `use_auth_token` argument the script passes, so pin the 3.x version STAR was built
   with, together with the torch version it ran on.
+- torchaudio and transformers have to match that torch: newer torchaudio wheels fail to load against torch 2.5.1,
+  and transformers 5 doesn't use it at all.
 
 ### 2. Add your keys
 

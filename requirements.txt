@@ -4,9 +4,10 @@ python-dotenv
 numpy
 pandas
 torch
+torchaudio==2.5.1
 matplotlib
 seaborn
-transformers
+transformers==4.46.2
 datasets[audio]
 accelerate
 pyannote.audio
